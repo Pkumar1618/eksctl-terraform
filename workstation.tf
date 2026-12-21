@@ -10,7 +10,15 @@ module "workstation" {
   ami       = data.aws_ami.prashanth.id
   user_data = file("workstation.sh")
 
+  root_block_device = {
+    size                  = 50
+    type                  = "gp3"
+    encrypted             = true
+    delete_on_termination = true
+  }
+
   tags = {
     Name = "workstation"
   }
 }
+
